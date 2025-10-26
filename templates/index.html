@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Watt-a-Bill | Electricity Bill Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Font Awesome for free icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ Watt-a-Bill</h1>
+      <p>Smart Electricity Bill Prediction</p>
+    </header>
+
+    <main>
+      <!-- Form Section -->
+      <section class="form-section">
+        <form method="POST">
+          <div class="grid">
+
+            <div class="input-box">
+              <i class="fa-solid fa-fan"></i>
+              <input type="number" name="Fan" placeholder="Fan (count)" required>
+            </div>
+
+            <div class="input-box">
+              <i class="fa-solid fa-snowflake"></i>
+              <input type="number" name="Refrigerator" placeholder="Refrigerator (count)" required>
+            </div>
+
+            <div class="input-box">
+              <i class="fa-solid fa-wind"></i>
+              <input type="number" name="AirConditioner" placeholder="Air Conditioner (count)" required>
+            </div>
+
+            <div class="input-box">
+              <i class="fa-solid fa-tv"></i>
+              <input type="number" name="Television" placeholder="Television (count)" required>
+            </div>
+
+            <div class="input-box">
+              <i class="fa-solid fa-desktop"></i>
+              <input type="number" name="Monitor" placeholder="Monitor (count)" required>
+            </div>
+
+            <div class="input-box">
+              <i class="fa-solid fa-calendar-days"></i>
+              <input type="number" name="Month" placeholder="Month (1-12)" required>
+            </div>
+
+            <div class="input-box">
+              <i class="fa-solid fa-clock"></i>
+              <input type="number" name="MonthlyHours" placeholder="Monthly Hours" required>
+            </div>
+
+            <div class="input-box">
+              <i class="fa-solid fa-indian-rupee-sign"></i>
+              <input type="number" step="0.01" name="TariffRate" placeholder="Tariff Rate (₹/kWh)" required>
+            </div>
+
+          </div>
+          <button type="submit" class="predict-btn">Predict Bill</button>
+        </form>
+      </section>
+
+      <!-- Output Section -->
+      <section class="output-section">
+        <div class="output-box">
+          <i class="fa-solid fa-receipt"></i>
+          {% if prediction %}
+            <h2>Predicted Bill:</h2>
+            <p class="bill-amount">₹ {{ prediction }}</p>
+          {% else %}
+            <p class="placeholder">Your prediction will appear here</p>
+          {% endif %}
+
+          {% if error_message %}
+            <p class="error">Error: {{ error_message }}</p>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
